@@ -1,0 +1,17 @@
+C:\PropVivo_Daily\Day 4\bin\Debug\net11.0\Day 4.exe
+C:\PropVivo_Daily\Day 4\bin\Debug\net11.0\Day 4.deps.json
+C:\PropVivo_Daily\Day 4\bin\Debug\net11.0\Day 4.runtimeconfig.json
+C:\PropVivo_Daily\Day 4\bin\Debug\net11.0\Day 4.runtimeconfig.dev.json
+C:\PropVivo_Daily\Day 4\bin\Debug\net11.0\Day 4.dll
+C:\PropVivo_Daily\Day 4\bin\Debug\net11.0\Day 4.pdb
+C:\PropVivo_Daily\Day 4\obj\Debug\net11.0\Day 4.GeneratedMSBuildEditorConfig.editorconfig
+C:\PropVivo_Daily\Day 4\obj\Debug\net11.0\Day 4.AssemblyInfoInputs.cache
+C:\PropVivo_Daily\Day 4\obj\Debug\net11.0\Day 4.AssemblyInfo.cs
+C:\PropVivo_Daily\Day 4\obj\Debug\net11.0\Day 4.csproj.CoreCompileInputs.cache
+C:\PropVivo_Daily\Day 4\obj\Debug\net11.0\Day 4.sourcelink.json
+C:\PropVivo_Daily\Day 4\obj\Debug\net11.0\Day 4.dll
+C:\PropVivo_Daily\Day 4\obj\Debug\net11.0\refint\Day 4.dll
+C:\PropVivo_Daily\Day 4\obj\Debug\net11.0\Day 4.pdb
+C:\PropVivo_Daily\Day 4\obj\Debug\net11.0\Day 4.genruntimeconfig.cache
+C:\PropVivo_Daily\Day 4\obj\Debug\net11.0\ref\Day 4.dll
+C:\PropVivo_Daily\Day 4\obj\Debug\net11.0\Day 4.csproj.Up2Date

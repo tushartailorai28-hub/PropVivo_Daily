@@ -1,4 +1,6 @@
-﻿//Console.WriteLine("Hello, World!");
+﻿// Console.WriteLine("Hello, World!");
+
+// Console.WriteLine("My name is Tushar Tailor");
 //int attendance = 78;
 //if (attendance >= 78)
 //{
@@ -41,11 +43,11 @@
 //    Console.WriteLine(squad);
 //}
 
-Console.WriteLine("Enter name : ");
-string name = Console.ReadLine();
+// Console.WriteLine("Enter name : ");
+// string name = Console.ReadLine();
 
-Console.Write("enter Your birth name :");
-int.TryParse(Console.ReadLine(), out int birthyear);
+// Console.Write("enter Your birth name :");
+// int.TryParse(Console.ReadLine(), out int birthyear);
 
-Console.WriteLine($"Hi {name} ,you are roughly {2026 - birthyear} as old.");
+// Console.WriteLine($"Hi {name} ,you are roughly {2026 - birthyear} as old.");
 
