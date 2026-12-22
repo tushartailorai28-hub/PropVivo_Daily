@@ -1,0 +1,2 @@
+﻿interface IFlyable { void Fly(); }
+
