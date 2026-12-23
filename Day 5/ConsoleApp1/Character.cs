@@ -15,14 +15,14 @@ class Character
     {
         Name = name;
     }
-    //public virtual void Attack()
-    //{
-    //    Console.WriteLine($"{Name} attacks");
-    //}
-    //public virtual void Attack(int power)
-    //{
-    //    Console.WriteLine($"{Name} deals {power} dmg!");
-    //}
+    public virtual void Attack()
+    {
+        Console.WriteLine($"{Name} attacks");
+    }
+    public virtual void Attack(int power)
+    {
+        Console.WriteLine($"{Name} deals {power} dmg!");
+    }
 }
 
 //public int Health= 100;
@@ -45,7 +45,20 @@ class Character
 
 //hero.Health = 999;
 
+//public class Character
+//{
+//    public string Name { get; set; }
 
+//    public Character(string name)
+//    {
+//        Name = name;
+//    }
+
+//    public virtual void Attack()
+//    {
+//        Console.WriteLine($"{Name} attacks!");
+//    }
+//}
 
 
 
