@@ -1,0 +1,219 @@
+the core concept error vs exception 
+exception :
+
+every exception in c# is an object inheriting from System.Exception class and system namespace
+the key properties of an exception class are...
+1. message: a message string represent the summary of the error
+2. StackTrace: A stack trace in c# is a snapshot of the active call stack -- the ordered chain of method class - the exact moment when an exception is thrown (or captured), usually it is exposed via Exception.StackTrace
+3. InnerException:An inner exception in C# is a wrapped , earlier eception stored in exception.InnerException when a catch block throws a new exception to add context without losing the original failure.
+
+Example of the StackTrace
+
+at Calculator.Divid (Int32 a , Int32 b) in PRogram.cs:line 18
+ at Claculator.Computer() in Program.cs:line 12
+ at Program.Main() in Program.cs:line 6
+
+It reads from the most recent call (where the failure happened ) down to the entry point (such as Main)
+-----------
+try{
+    int.Parse("abc"); //Throws FormatException (root cause)
+}
+catch{
+    throw new InvalidOperationException("Failed to load user age.", ex);
+}
+
+It forms a linked chain (ex.InnerException. InnerException...) from the high-level error down to the rot cause, which is null if nothing was wrapped.
+
+Handling the exception 
+
+class Program {
+   static void Main(){
+      try{
+          // Your logic goes here
+      }
+      catch(Exception ex){
+         // Exception logging code goes here
+      }
+     finally {
+      // Always executes, whether an exception occurred or not 
+      // cleaning up codes goes here.
+     }
+  }
+}
+
+
+(assembly 
+namespaces it can be multiple 
+there will be an classes under the namespace
+and there will be a objects methods..properties...fields...varaiable declarations)
+
+
+key take aways....
+
+Specificity Order: Catch blocks are valuated top-to-bottom. Always place most specific exception first and general ones (Exception) last; otherwise, the compiler an error (CS0160).
+The finally Guarantee: Emphasize that finally runs even if a return statement is his inside try or catch
+(primarily used for closing files, database connection, or network streams etc...)
+
+
+
+>>>Throwing and re throwing exceptions
+
+Throwing (throw new Exception...); //manual
+Used when a method cannot fulfil its contract.
+
+Re-throwing (throw; vs throw ex;): [Crucial distinction for debugging]  // away from the hidden message.
+     throw; preserves the original stack trace, pointing to the exact line where the error originated 
+     throw ex; resets the stack trace to the current line, hiding the root cause.
+
+>>>Custom Exception & Exception Filters
+key note: show how domain -specific errors make large application easier to maintain.
+Custom Exception : Inherit from Exception and provide standard constructors.
+
+Exception Filters(when):
+allow catching an exception only if a specific condition is met, without unwinding the stack if the condition is false.
+
+Best practices and anti-patterns (crucial for industry readiness)
+
+do(Best practice)------
+
+Use TryParse/Tester -Does patterns for excepted failures (e.g. invalid user input).
+
+Catch only exception you can handle or meaningfully log/wrap
+
+use using declarations to manage unmanaged resources cleanly.
+
+Don't(anti pattern)---
+
+Use exception for normal control flow(throwing and catching exception is expensive).
+
+Swallow exception with empty catch {} blocks {highs bugs silently}
+
+Rely solely on finally when IDisposable is available.
+
+
+>>using(var dto=new Student();){
+
+}
+
+addhara card photo copy of aadhar card
+
+
+Generic : Generic in C# allow you to design classes, interfaces, and methods with a placeholder for the data type , enabling type safety and code reuse without performance overhead.
+
+Code Duplication: Writing IntBox, StringBox, and CustomerBox classes that do the exact same thing for different types.
+
+The object Trap (Boxing & Runtime Errors): Using object to store anything leads to performance hits(boxing /unboxing value types) and invalidCastExecption crashes at runtime e if someone accidentally puts a string into a list meant for ints.
+
+Core Syntax and Building Blocks
+
+The <T> (Type parameters ) placeholder as a parameter for data types, just like method parameters are placeholders for values.
+
+Generic Collections: List<T> and Dictionary<Tkey, Tvalue>
+
+Generic Constraints: The compiler knows nothing about T 9it assumes T could be anything, so you can onlkly call object moethd like. ToString()). Constraints tell the compiler what capabilities T must have.
+
+constraints ------- Meaning ---------- Common Teaching example
+where T: class    T must be a reference type     Caching or null checking logic 
+where T: struct   T must be a value type        Math or numeric utilities
+where T: new()    T must have a public          Factory methods (return new T();)
+                  parameter less constructor   
+where T: IComparable<T>  T must implement a specific  Generic sorting or FindMax<T>(T a, T b)
+                         interface
+
+
+#######LINQ:
+
+Language Integrated Query 
+
+A uniform syntax in C# to query different data soruces (in -memory lists, SQL databases, XML, JSON) with full compile time .
+
+
+Syntax::
+there are two types of syntaxs that you can write LINQ
+
+1. Method Syntax(Fluent ) : Uses extension methods and lambda expressons
+
+students.Where(s=> s.Marks > 80);
+
+2. Query Syntax : Looks like SQL query statments
+
+var results=(from s to students where s.Marks >80 select s); alias 
+
+Deferred vs Immediate Execution (Crucial Concept)----------------imp
+There are two types of LINQ execution happens based on extension method you are write in the statement
+
+
+Deferred Execution: 
+Where , Select , and OrderBy do not run/ execute when define it. They build a query pipeline that executes only when you iterate over it(foreach).
+
+Immediate Execution:
+Methods like .ToList(), .Count(), and .First() forces the query to execute immediately.
+
+select topone* from table;
+
+LINQ Provides can be categorized in two categories.
+
+1. In-Memory Provides(IEnumerable<T>)
+   These providers executes C# delegates directly inside your application's RAM
+ ** LINQ to obejcts: Queries standard .NET collections (List<T>,array , Dictionary).
+LINQ to XML: Queries in-memory XML trees (XDoucmnets , X elements)
+LINQ to JSON : Queries in -memory JSON DOM nodes (JsonNode, JObjects)
+
+
+2. Out-of-Memory / Expression -Trees Providers (IQueryable<T>)
+   These providers capture your C# lambda expressions/Sql  like expressions as Expression Trees (data language before sending them over the wire.
+Expressions Trees (data structures representing code) and translate them into a remote query language before sending them over the wire/ 
+LINQ to entities (EF Core): Translate C# into SQL for SQLite , SL servers, PostgreSQL, etc.
+LINQ to MongoDB/ Cosmos DM: Translate  C# into NoSQL database queries.
+
+ORM --- Object Relational Model 
+ef core conveting sql statement into query 
+
+
+diagaram code------dia ef core ---------cstring/select * from table name ----------- Database  linq providers
+
+student.ToList()
+
+using system.data.sqlClinet
+using System.Data.Common;
+
+15 LINQ queries   
+
+query 1- filter data
+query 2- multiple conditions (where with &&)
+query 3-Transform / shape data (select)
+query 4- project into anonymous types (select new{...})
+query 5- single-level sorting (Orderby / OrderByDescending)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
