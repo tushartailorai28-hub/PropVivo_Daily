@@ -30,3 +30,13 @@ List<Character> squad = new()
     new Mage("Merlin"),
     new Dragon("")
 };
+
+foreach (Character hero in squad)
+{
+    hero.Attack();
+
+    if (hero is IFlyable flyer)
+    {
+        flyer.Fly();
+    }
+}
