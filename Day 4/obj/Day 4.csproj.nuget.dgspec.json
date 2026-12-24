@@ -1,23 +1,23 @@
 {
   "format": 1,
   "restore": {
-    "C:\\PropVivo_Daily\\Day 4\\Day 4.csproj": {}
+    "D:\\PropVivo_Daily\\Day 4\\Day 4.csproj": {}
   },
   "projects": {
-    "C:\\PropVivo_Daily\\Day 4\\Day 4.csproj": {
+    "D:\\PropVivo_Daily\\Day 4\\Day 4.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\PropVivo_Daily\\Day 4\\Day 4.csproj",
+        "projectUniqueName": "D:\\PropVivo_Daily\\Day 4\\Day 4.csproj",
         "projectName": "Day 4",
-        "projectPath": "C:\\PropVivo_Daily\\Day 4\\Day 4.csproj",
-        "packagesPath": "C:\\Users\\Admin\\.nuget\\packages\\",
-        "outputPath": "C:\\PropVivo_Daily\\Day 4\\obj\\",
+        "projectPath": "D:\\PropVivo_Daily\\Day 4\\Day 4.csproj",
+        "packagesPath": "C:\\Users\\HP\\.nuget\\packages\\",
+        "outputPath": "D:\\PropVivo_Daily\\Day 4\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
-          "C:\\Users\\Admin\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\HP\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],

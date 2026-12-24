@@ -5,7 +5,7 @@ every exception in c# is an object inheriting from System.Exception class and sy
 the key properties of an exception class are...
 1. message: a message string represent the summary of the error
 2. StackTrace: A stack trace in c# is a snapshot of the active call stack -- the ordered chain of method class - the exact moment when an exception is thrown (or captured), usually it is exposed via Exception.StackTrace
-3. InnerException:An inner exception in C# is a wrapped , earlier eception stored in exception.InnerException when a catch block throws a new exception to add context without losing the original failure.
+3. InnerException:An inner exception in C# is a wrapped , earlier exception stored in exception.InnerException when a catch block throws a new exception to add context without losing the original failure.
 
 Example of the StackTrace
 
@@ -152,7 +152,7 @@ Methods like .ToList(), .Count(), and .First() forces the query to execute immed
 select topone* from table;
 
 LINQ Provides can be categorized in two categories.
-
+Language integrated query
 1. In-Memory Provides(IEnumerable<T>)
    These providers executes C# delegates directly inside your application's RAM
  ** LINQ to obejcts: Queries standard .NET collections (List<T>,array , Dictionary).

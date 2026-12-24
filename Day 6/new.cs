@@ -135,7 +135,7 @@
 
 //}
 
-#:property PublishAot=false
+// #: property PublishAot=false
 using System;
 using System.Reflection.Metadata.Ecma335;
 
