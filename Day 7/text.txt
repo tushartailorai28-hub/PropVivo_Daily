@@ -1,0 +1,335 @@
+LINQ rest quries
+
+6. Mutli level sorting then by
+7. pagination skip and take
+8. safe single item lookup
+9.unique id lookup
+10.Checking condition (any and all)
+11. Basic aggregation max average max min
+12. remove dulpliates distinct/ 
+13. grouping data (group by)
+14. inner join 
+15. flattening nested collection
+
+.. ---> it's a spread operator
+
+exception handling 
+generic 
+
+
+HomeWork;
+refactor code according to the solid principle
+new branch merge it .....
+refactor your
+visitor console application 
+as per the 
+solid principle
+
+create a new folder named "HomeworkPhase!" (JECR repo)
+Create a new console application in the same directory 
+refactor the whole cod eacording ot the solid principal
+last date to commit your code your code will announce soon (LEverage weekends and holidays)
+
+
+1. Asynchoronous programming 
+perform operations without blocking the calling thread during aysnc operations 
+improves applications responsiveness
+commonly used for api calls, database opreations and file handling
+
+2. JSON (Javascript obejct notation )
+a lightweight data interchange format.
+ used to excahnge srcutred inofrmation between applications
+  commonly used in REST APis and web applications
+
+3. learning obejctives 
+synchronous vs synchroonous 
+
+ 
+
+
+what is sync programming
+
+synchronous programming is an execution model in which operations are perfomred sequentially, and the operations ot the complete before proceeding. 
+
+characterisitcs 
+statments executes in sequence
+blocking operations hold the calling thread. 
+each operations mist return subsequent statemnts execute.
+long runnig operations can reduce application responsiveness
+
+string result=GetData(); Console.writeline(result);
+
+
+what is asynchronous programming
+a programming modle that aloows an applications to inintate an operation and continue with other work while waiting for complete without blcoking the calling thread using asynchornous I/O
+
+
+characteristic 
+
+improves application responsiveness 
+api communication- database queries -file opreations- cloud service communication- network requests
+
+sync
+opreations executes sequentially 
+blocking calls hold the calling thread 
+may reduce responsiveness 
+suitable for simpmle sequential opreaitns 
+uses ordinary method calls 
+
+asysnc
+
+opreations can suspend and resume 
+asysnc I/O can realease the calling thread
+imoproves respinsveness during I/O 
+suitable for I/O boudn operatinos 
+commonly uses Task and awaits
+
+
+what is thread
+
+
+a thread is the smalles inti of execution that can be schedule by an operating system within a process.
+
+
+key concepts
+
+a process can contain multiple threads 
+threads execute application instruction 
+ thread share process memory
+ blocking a thread prevents it fro performing other work
+ applications use threads to execute taskt and maintain responsiveness
+
+
+ thread vs asynchronous programming
+
+ multithreading involves multiple threads
+ asysnchronous programming manges oreations that may complete later
+ aysnc/ awaits does not automatically create a new thread
+
+ what is task and tak <T> in c# 
+
+ a task represents an ansynchornous operations that amy completel in the future. It acts as a promise of eventual completion
+
+ task represnet an asynchronus opreations that does not return a value
+
+ public async Task ProcessAsync (){await Task.Delay(1000);}
+
+
+ represent an async operations 
+
+ public async Task<string> GetNameAsync() {await TaskDelay(1000);return "Arav";}
+
+ >>>>>>understanding async keywords is used to declare a method as asynchornous allowing it to use the await keywords.
+ public async Task GetDataAsync
+
+
+
+ indicate that a method may perofrms asynchoronnous opreations 
+ allows the method 
+
+
+
+
+
+ wihtout await: receive the task object rather than the completed result.
+
+ with await: waits asynchronous and receive the operations results.
+
+
+  how aysnc awaits works internally 
+
+
+  when an asynchornous method executes the compiler transforms it into a state machine.
+
+  execution flow 
+
+  the async method starts exectuing 
+  it reaches an awaits statments
+  if the awaisted operations is incompleted
+  if the calling thread becomes availabe for other work
+  when the opreations complete the method resumes
+  the remaining statemtns exectues
+
+
+  important concepts 
+
+  the compiler generates a state machine to mange
+  exectuion 
+  the method does not need to occupy a thread while waiting 
+  for asynchornous I.O
+
+  the continuation may resume on a different thread, 
+  depending on the executes environment.
+
+  return types in asynchronous methods
+
+  return type                 purpose
+  ..........
+
+
+  common mistakes
+
+  using resutls or wait() to synchronus blocks on async operations 
+  forgetting to use awaist when an operations must complete first
+  using async void for method s that are not even thnadlers.
+  assumnig async automatically creates a new thread.
+  starting async operations without managing completion or execption
+
+
+  Best practices
+
+  use async and await consitently with async operation 
+  prefer task and task<T> as return types. 
+  use meaningful method names ending in Async.
+  avoid unnecessary asnchrons mehtods. 
+ use async api for I/O bound operations (network and file access).
+
+ intorduction to json 
+
+ it is a lightwieght, text based datda interchange format used to store and exchange structured data between application.
+
+ key characteristic 
+
+ human readable and easy to udnerstand
+ langauge indpendent
+ uses key value pairs to represent data
+ supports nestd obejcts and arrays. 
+ commonly used in REST APIs and web applciations. 
+ compact comparad form of data fromats.
+
+
+
+ where is json used
+
+
+ sending that between frontend 
+
+
+ 1. json obejct
+
+ stores dat as key value pairs.
+ encosed withoin curly braces{}
+ keys must be strings enclosed in dobel quotes
+
+{"name":"Arava"}
+
+2. json array
+
+stoes an ordered collection of values.
+enclosed iwthin square bracketes
+
+can contain...
+
+
+
+
+dataa type string text enclosed in doubel quotes
+
+
+data type   description 
+
+strign   text enclosed in dpuble quotes
+number   integres or decimal numebr
+boolean   integer or decimal number
+null   represeentd no value
+obejcet collection of key value pairs
+arrays ordered collection of values.
+
+
+
+strings must use doble quotes obejct keus must be strign no mcoments in standard json no trailing commas in standard json
+
+JSON vs XML
+
+structure ------key value pairs and arrays---tags & attributes
+readability -genrally concsie------can be more verbose
+data size ------usually smaller ------often larger
+parsing -----straighforward ------requires xml parsing
+data types --basic json value types -primarily text based
+common use ----web apis and modern apps---decuments formats and enterprise
+
+
+{"name":"ram","Age":20}
+
+what is serialization converiting an object or data structure into a format that can be stored or transmitted. in C# json serialization formatted string.
+
+why required.....
+to send application data through apis.
+to store objects in files
+to exchange information between applications
+to transfer structured data over a network
+
+  student student =new student{Name}
+  int can't be nullable
+
+desyerialization ....convert serialized data back into an object or dat astructure that an application can use. In C# JSOn deserialuzation converts into an object of a sepcified type
+
+why required?
+imoprtant
+
+
+converts an object into json------convets json into an obejct
+obejct-json     json -obejct
+
+used hwne sending or storing datas----used when reveiving or reading data
+produces serialized text------------prodceus an application obejct
+
+
+
+json seriaizer --- serialization and derserialization
+serilazer()--- converts an obejct into json
+deserilaze()-----converts json into type t
+jsondocuments---provides a way to insepct json data
+json element reperesents ---configure serilaszation behaviour
+----newtonsoft-----###################################
+
+
+using system.text.json ; string json =jsonserilizer.serilize(studetn);
+student? result-JsonSerialzer.Deserilize(json);
+
+
+
+asysnc awaits and json in modern applications 
+how they work together 
+1. applications sends an synchornous https reqeust.
+2. server processes reqeust and reutrns a response. 
+3. repsonse commnoly contain json data.
+4. applications reads teh response asycnhornous
+5. json data is deserialized into c# objects,
+6. application uses the resulting objects
+
+scenario student mangaement app
+
+frontend requests studnets daetails from backend
+backend returns studnet into in JSOn forat
+app sasynchornous  receives 
+json is converting the repsonsinto c# obejcets.e
+applications display
+
+key takeways : aysc/awaits handles  waiting operating efficiently JSON exchanges structured data serial convets json obejcts together they power modern api based applications
+
+
+
+LINQ TO XML
+
+
+LINQ to Database
+
+download sqlite sqlite-tools-win-x64-3550000.zip
+4.5 MB . Done
+
+%appdata%
+dotnet restore LINQ_TO_DB.cs  
+
+sqlite3
+
+.tables
+delete from students;
+select * from students;
+insert into students values(1,'Tushar','CS',9.72);
+delete from students;
+
+
+
+
+
